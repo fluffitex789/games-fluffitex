@@ -23,8 +23,20 @@ test('wordle EN and DE pools contain strictly 5-letter uppercase ASCII words', (
   }
   assert.equal(isValidWordleGuess('TRAIN', 'en'), true);
   assert.equal(isValidWordleGuess('STONE', 'en'), true);
+  assert.equal(isValidWordleGuess('ROATE', 'en'), true);
+  assert.equal(isValidWordleGuess('ADIEU', 'en'), true);
+  assert.equal(isValidWordleGuess('GAMES', 'en'), true);
+  assert.equal(isValidWordleGuess('WORDS', 'en'), true);
   assert.equal(isValidWordleGuess('TRAUM', 'de'), true);
+  assert.equal(isValidWordleGuess('HALLO', 'de'), true);
+  assert.equal(isValidWordleGuess('HALLO', 'en'), true);
+  assert.equal(isValidWordleGuess('GAMES', 'de'), true);
+  assert.equal(isValidWordleGuess('GEHEN', 'de'), true);
+  assert.equal(isValidWordleGuess('KÄSE', 'de'), true);
+  assert.equal(isValidWordleGuess('SÜß', 'de'), true);
+  assert.equal(isValidWordleGuess('SPÄT', 'de'), true);
   assert.equal(isValidWordleGuess('ZZZZZ', 'en'), false);
+  assert.equal(isValidWordleGuess('QWERT', 'de'), false);
 });
 
 test('evaluateWordleGuess handles exact, present, absent, and duplicate letter counts accurately', () => {

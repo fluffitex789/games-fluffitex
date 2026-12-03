@@ -56,7 +56,6 @@ export type TranslationCopy = {
     title: string;
     subtitle: string;
     startPlaying: string;
-    poweredBy: string;
     modeSectionLabel: string;
     comingSoonMode: string;
     backToGames: string;
@@ -93,7 +92,6 @@ export type TranslationCopy = {
   worldPin: {
     title: string;
     subtitle: string;
-    poweredBy: string;
     backToGames: string;
     modeLabel: string;
     soloMode: string;
@@ -165,7 +163,6 @@ export type TranslationCopy = {
   wordle: {
     title: string;
     subtitle: string;
-    poweredBy: string;
     backToGames: string;
     modeLabel: string;
     soloMode: string;
@@ -190,7 +187,6 @@ export type TranslationCopy = {
     copiedResult: string;
     playAgain: string;
     keyboardEnter: string;
-    uiShortcutHint: string;
   };
   pages: {
     backHome: string;
@@ -256,18 +252,17 @@ export const TRANSLATIONS: Record<Locale, TranslationCopy> = {
       resetStats: 'Reset local game progress',
       resetStatsConfirm: 'Local progress cleared.',
       close: 'Close',
-      uiKitLabel: 'UI Component Kit (Press T)',
+      uiKitLabel: 'UI Style',
       uiKitBaseUi: 'Base UI',
       uiKitShadcn: 'shadcn/ui',
-      uiKitHint: 'Switch anytime with key T (Shift+T while typing in Wordle).',
-      uiSwitchedToBase: 'UI switched to Base UI (base-ui.com)',
-      uiSwitchedToShadcn: 'UI switched to shadcn/ui (ui.shadcn.com)',
+      uiKitHint: 'Press T anytime to switch (Shift+T while typing in Wordle).',
+      uiSwitchedToBase: 'UI: Base UI',
+      uiSwitchedToShadcn: 'UI: shadcn/ui',
     },
     languageGuess: {
       title: 'LANGUAGE GUESS',
       subtitle: 'One sentence. One language. Can you recognize it?',
       startPlaying: 'Start Playing',
-      poweredBy: 'Powered by ElevenLabs',
       modeSectionLabel: 'Game Mode',
       comingSoonMode: 'Planned',
       backToGames: 'Back to Games',
@@ -307,7 +302,6 @@ export const TRANSLATIONS: Record<Locale, TranslationCopy> = {
     worldPin: {
       title: 'WORLD PIN',
       subtitle: 'Real Street View streets. Solo exploration—or 3 pins voted live by your chat.',
-      poweredBy: 'Powered by Google Maps',
       backToGames: 'Back to Games',
       modeLabel: 'Play Mode',
       soloMode: 'Solo Mode',
@@ -379,7 +373,6 @@ export const TRANSLATIONS: Record<Locale, TranslationCopy> = {
     wordle: {
       title: 'WORDLE',
       subtitle: 'Six tries to crack a secret 5-letter word. Play solo now—Twitch Chat mode coming soon.',
-      poweredBy: '5-Letter Word Puzzle',
       backToGames: 'Back to Games',
       modeLabel: 'Play Mode',
       soloMode: 'Solo Mode',
@@ -404,7 +397,6 @@ export const TRANSLATIONS: Record<Locale, TranslationCopy> = {
       copiedResult: 'Copied!',
       playAgain: 'Play Again',
       keyboardEnter: 'ENTER',
-      uiShortcutHint: 'Shift + T switches UI while typing',
     },
     pages: {
       backHome: '← Back to Games',
@@ -506,18 +498,17 @@ export const TRANSLATIONS: Record<Locale, TranslationCopy> = {
       resetStats: 'Lokalen Spielstand zurücksetzen',
       resetStatsConfirm: 'Lokaler Spielstand gelöscht.',
       close: 'Schließen',
-      uiKitLabel: 'UI-Komponenten (Taste T)',
+      uiKitLabel: 'UI-Stil',
       uiKitBaseUi: 'Base UI',
       uiKitShadcn: 'shadcn/ui',
       uiKitHint: 'Jederzeit mit Taste T wechseln (während Wordle-Eingabe: Shift+T).',
-      uiSwitchedToBase: 'UI gewechselt auf Base UI (base-ui.com)',
-      uiSwitchedToShadcn: 'UI gewechselt auf shadcn/ui (ui.shadcn.com)',
+      uiSwitchedToBase: 'UI: Base UI',
+      uiSwitchedToShadcn: 'UI: shadcn/ui',
     },
     languageGuess: {
       title: 'LANGUAGE GUESS',
       subtitle: 'One sentence. One language. Can you recognize it?',
       startPlaying: 'Start Playing',
-      poweredBy: 'Powered by ElevenLabs',
       modeSectionLabel: 'Spielmodus',
       comingSoonMode: 'Geplant',
       backToGames: 'Zurück zu den Spielen',
@@ -557,7 +548,6 @@ export const TRANSLATIONS: Record<Locale, TranslationCopy> = {
     worldPin: {
       title: 'WORLD PIN',
       subtitle: 'Echte Street-View-Straßen. Alleine raten – oder 3 Pins setzen und den Chat mit 1, 2, 3 abstimmen lassen.',
-      poweredBy: 'Powered by Google Maps',
       backToGames: 'Zurück zu den Spielen',
       modeLabel: 'Spielmodus',
       soloMode: 'Solo-Modus',
@@ -629,7 +619,6 @@ export const TRANSLATIONS: Record<Locale, TranslationCopy> = {
     wordle: {
       title: 'WORDLE',
       subtitle: 'Sechs Versuche für ein geheimes 5-Buchstaben-Wort. Jetzt Solo spielen – Twitch Chat folgt bald.',
-      poweredBy: '5-Buchstaben-Wortspiel',
       backToGames: 'Zurück zu den Spielen',
       modeLabel: 'Spielmodus',
       soloMode: 'Solo-Modus',
@@ -654,7 +643,6 @@ export const TRANSLATIONS: Record<Locale, TranslationCopy> = {
       copiedResult: 'Kopiert!',
       playAgain: 'Neues Spiel',
       keyboardEnter: 'ENTER',
-      uiShortcutHint: 'Shift + T wechselt das UI beim Tippen',
     },
     pages: {
       backHome: '← Zurück zu den Spielen',

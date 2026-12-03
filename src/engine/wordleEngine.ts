@@ -98,11 +98,10 @@ export function mergeKeyboardStates(
   return next;
 }
 
-export function isValidWordleGuess(guessRaw: string, lang: WordleLanguage): boolean {
+export function isValidWordleGuess(guessRaw: string, _lang?: WordleLanguage): boolean {
   const clean = normalizeWordleInput(guessRaw);
   if (clean.length !== WORDLE_WORD_LENGTH) return false;
-  const dict = lang === 'de' ? CLEAN_VALID_DE : CLEAN_VALID_EN;
-  return dict.has(clean);
+  return CLEAN_VALID_EN.has(clean) || CLEAN_VALID_DE.has(clean);
 }
 
 export function pickRandomWordleWord(

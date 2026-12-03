@@ -218,7 +218,6 @@ export default function App() {
             activeView={activeView}
             onNavigate={navigateTo}
             onScrollToGames={scrollToGames}
-            onToggleUiKit={handleToggleUiKit}
             onOpenSettings={() => {
               playUiClick(settings.soundEnabled);
               setSettingsOpen(true);

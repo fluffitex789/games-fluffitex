@@ -347,7 +347,7 @@ export function WorldPinGame({
         /* Title / Mode Screen */
         <KitCard as="section" className="mx-auto max-w-3xl p-6 sm:p-10">
           <p className="font-mono-tabular text-xs font-medium tracking-[0.12em] text-[var(--text-secondary)]">
-            GAME 02 · {copy.worldPin.poweredBy}
+            GAME 02
           </p>
           <h1 className="font-display mt-3 text-balance text-4xl font-bold tracking-[-0.03em] text-[var(--text-primary)] sm:text-5xl">
             {copy.worldPin.title}
@@ -405,7 +405,7 @@ export function WorldPinGame({
 
           <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-hairline)] pt-6">
             <span className="font-mono-tabular text-xs text-[var(--text-secondary)]">
-              5 ROUNDS · TWITCH NO-LOGIN &amp; YOUTUBE OAUTH
+              5 ROUNDS · SOLO &amp; LIVE CHAT
             </span>
             <KitButton
               variant="accent"

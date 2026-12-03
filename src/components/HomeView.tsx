@@ -22,12 +22,6 @@ export function HomeView({
   const availableGames = PLATFORM_GAMES.filter((g) => g.status === 'available');
   const upcomingGames = PLATFORM_GAMES.filter((g) => g.status === 'coming_soon');
 
-  const getPoweredByLabel = (gameId: GameDefinition['id']) => {
-    if (gameId === 'language-guess') return copy.languageGuess.poweredBy;
-    if (gameId === 'world-pin') return copy.worldPin.poweredBy;
-    return copy.wordle.poweredBy;
-  };
-
   return (
     <main className="flex-1">
       {/* Hero Section */}
@@ -104,10 +98,7 @@ export function HomeView({
                   </div>
                 </div>
 
-                <div className="mt-6 flex items-center justify-between gap-3 border-t border-[var(--border-hairline)] pt-5">
-                  <span className="truncate text-xs text-[var(--text-secondary)]">
-                    {getPoweredByLabel(game.id)}
-                  </span>
+                <div className="mt-6 flex items-center justify-end border-t border-[var(--border-hairline)] pt-5">
                   <KitButton
                     variant="accent"
                     size="default"

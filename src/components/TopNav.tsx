@@ -2,7 +2,6 @@ import { SlidersHorizontal } from 'lucide-react';
 import type { TranslationCopy } from '../i18n/translations.ts';
 import type { AppView } from './AppTypes.ts';
 import { KitButton } from './ui-kit/AdaptiveUI.tsx';
-import { useUiKit } from './ui-kit/UiKitContext.tsx';
 
 type TopNavProps = {
   copy: TranslationCopy;
@@ -10,7 +9,6 @@ type TopNavProps = {
   onNavigate: (view: AppView) => void;
   onScrollToGames: () => void;
   onOpenSettings: () => void;
-  onToggleUiKit: () => void;
 };
 
 export function TopNav({
@@ -19,10 +17,7 @@ export function TopNav({
   onNavigate,
   onScrollToGames,
   onOpenSettings,
-  onToggleUiKit,
 }: TopNavProps) {
-  const { uiKit } = useUiKit();
-
   const handleGamesClick = () => {
     if (activeView !== 'home') {
       onNavigate('home');
@@ -45,7 +40,7 @@ export function TopNav({
 
         <nav
           aria-label="Primary navigation"
-          className="flex min-w-0 items-center gap-1.5 sm:gap-5"
+          className="flex min-w-0 items-center gap-2 sm:gap-6"
         >
           <KitButton
             variant="raw"
@@ -64,27 +59,6 @@ export function TopNav({
             }`}
           >
             {copy.nav.about}
-          </KitButton>
-
-          <KitButton
-            variant="secondary"
-            size="sm"
-            data-testid="ui-kit-toggle"
-            onClick={onToggleUiKit}
-            title={copy.settings.uiKitHint}
-            className="whitespace-nowrap shrink-0 px-2 py-1 text-[11px] font-medium sm:px-2.5 sm:text-xs"
-          >
-            <span
-              aria-hidden="true"
-              className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]"
-            />
-            <span className="sm:hidden">{uiKit === 'shadcn' ? 'shadcn' : 'Base'}</span>
-            <span className="hidden sm:inline">
-              {uiKit === 'shadcn' ? 'shadcn/ui' : 'Base UI'}
-            </span>
-            <kbd className="hidden rounded border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-1 py-0.2 font-mono-tabular text-[10px] font-semibold text-[var(--text-secondary)] sm:inline-block">
-              T
-            </kbd>
           </KitButton>
 
           <KitButton

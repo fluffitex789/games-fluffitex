@@ -549,7 +549,7 @@ export function LanguageGuessGame({
               </ToggleGroup>
             </div>
 
-            <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="mt-8 flex items-center">
               <KitButton
                 variant="accent"
                 data-start="true"
@@ -562,10 +562,6 @@ export function LanguageGuessGame({
                 <Play className="h-4 w-4 fill-current" />
                 <span>{copy.languageGuess.startPlaying}</span>
               </KitButton>
-
-              <span className="text-xs text-[var(--text-secondary)]">
-                {copy.languageGuess.poweredBy}
-              </span>
             </div>
           </KitCard>
         )}

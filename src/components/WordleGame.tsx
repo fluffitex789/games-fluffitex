@@ -28,7 +28,6 @@ import {
 import type { Locale, TranslationCopy } from '../i18n/translations.ts';
 import { playCorrectChime, playUiClick, playWrongChime } from '../services/soundEffects.ts';
 import { KitBadge, KitButton, KitCard, KitSegmentedGroup } from './ui-kit/AdaptiveUI.tsx';
-import { useUiKit } from './ui-kit/UiKitContext.tsx';
 
 const WORDLE_STATS_STORAGE_KEY = 'fluffitex_wordle_stats_v1';
 
@@ -69,7 +68,6 @@ export function WordleGame({
   autostart,
   onActiveTypingChange,
 }: WordleGameProps) {
-  const { uiKit } = useUiKit();
   const [wordLang, setWordLang] = useState<WordleLanguage>(locale === 'de' ? 'de' : 'en');
   const [phase, setPhase] = useState<GamePhase>('title');
   const [targetWord, setTargetWord] = useState<string>(() =>
@@ -84,6 +82,12 @@ export function WordleGame({
 
   const recentWordsRef = useRef<string[]>([]);
   const autostartRef = useRef<boolean>(false);
+
+  useEffect(() => {
+    if (phase === 'title') {
+      setWordLang(locale === 'de' ? 'de' : 'en');
+    }
+  }, [locale, phase]);
 
   // Sync body dataset state + notify App when physical typing is active
   useEffect(() => {
@@ -270,6 +274,13 @@ export function WordleGame({
         return;
       }
       const upper = e.key.toUpperCase();
+      if (upper === 'Ä' || upper === 'Ö' || upper === 'Ü' || e.key === 'ß') {
+        e.preventDefault();
+        const expanded =
+          upper === 'Ä' ? 'AE' : upper === 'Ö' ? 'OE' : upper === 'Ü' ? 'UE' : 'SS';
+        setCurrentGuess((prev) => `${prev}${expanded}`.slice(0, WORDLE_WORD_LENGTH));
+        return;
+      }
       if (/^[A-Z]$/.test(upper)) {
         e.preventDefault();
         handleVirtualKey(upper);
@@ -335,14 +346,9 @@ export function WordleGame({
       {phase === 'title' ? (
         /* Title / Mode Screen */
         <KitCard as="section" className="mx-auto w-full max-w-2xl p-6 sm:p-10">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="font-mono-tabular text-xs font-medium tracking-[0.12em] text-[var(--text-secondary)]">
-              GAME 03 · {copy.wordle.poweredBy}
-            </p>
-            <KitBadge variant="secondary">
-              {uiKit === 'shadcn' ? 'shadcn/ui' : 'Base UI'}
-            </KitBadge>
-          </div>
+          <p className="font-mono-tabular text-xs font-medium tracking-[0.12em] text-[var(--text-secondary)]">
+            GAME 03
+          </p>
 
           <h1 className="font-display mt-3 text-balance text-4xl font-bold tracking-[-0.03em] text-[var(--text-primary)] sm:text-5xl">
             {copy.wordle.title}
@@ -448,21 +454,14 @@ export function WordleGame({
               />
             </div>
 
-            <div className="flex items-center gap-2">
-              {phase === 'playing' && (
-                <span className="hidden font-mono-tabular text-[11px] text-[var(--text-secondary)] sm:inline">
-                  {copy.wordle.uiShortcutHint}
-                </span>
-              )}
-              <KitButton
-                variant="outline"
-                size="sm"
-                onClick={() => startNewRound()}
-              >
-                <RotateCcw className="h-3.5 w-3.5" />
-                <span>{copy.wordle.newWord}</span>
-              </KitButton>
-            </div>
+            <KitButton
+              variant="outline"
+              size="sm"
+              onClick={() => startNewRound()}
+            >
+              <RotateCcw className="h-3.5 w-3.5" />
+              <span>{copy.wordle.newWord}</span>
+            </KitButton>
           </div>
 
           {/* Non-blocking Validation Message Slot (fixed height prevents layout shift) */}
