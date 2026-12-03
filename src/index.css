@@ -1,0 +1,467 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--shadcn-accent);
+  --color-accent-foreground: var(--shadcn-accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  /* ==========================================================================
+     MODE 1 (DEFAULT): BASE UI (base-ui.com)
+     Architectural hairlines, subtle inner bevels, warm paper/graphite surfaces
+     ========================================================================== */
+  :root,
+  html[data-ui="base-ui"] {
+    --bg-canvas: #FAFAF8;
+    --bg-surface: #FFFFFF;
+    --bg-subtle: #F2F1EC;
+    --text-primary: #171717;
+    --text-secondary: #6F6F6B;
+    --border-hairline: #E3E3DE;
+    --accent: #FF6542;
+    --accent-hover: #E85433;
+    --accent-foreground: #FFFFFF;
+    --ui-focus: #1D4ED8;
+    --ui-radius: 10px;
+    --ui-card-radius: 14px;
+    --ui-surface-shadow: 0 1px 0 rgba(255, 255, 255, 0.85) inset, 0 1px 2px rgba(23, 23, 23, 0.04);
+    --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+    /* Shared semantic tokens mapped cleanly for Base UI */
+    --radius: 0.625rem;
+    --background: #FAFAF8;
+    --foreground: #171717;
+    --card: #FFFFFF;
+    --card-foreground: #171717;
+    --popover: #FFFFFF;
+    --popover-foreground: #171717;
+    --primary: #171717;
+    --primary-foreground: #FAFAF8;
+    --secondary: #F2F1EC;
+    --secondary-foreground: #171717;
+    --muted: #F2F1EC;
+    --muted-foreground: #6F6F6B;
+    --shadcn-accent: #F2F1EC;
+    --shadcn-accent-foreground: #171717;
+    --destructive: #DC2626;
+    --destructive-foreground: #FFFFFF;
+    --border: #E3E3DE;
+    --input: #E3E3DE;
+    --ring: #1D4ED8;
+  }
+
+  .dark,
+  html.dark[data-ui="base-ui"] {
+    --bg-canvas: #151515;
+    --bg-surface: #1D1D1D;
+    --bg-subtle: #242424;
+    --text-primary: #F5F5F5;
+    --text-secondary: #999999;
+    --border-hairline: #303030;
+    --accent: #FF6542;
+    --accent-hover: #FF7859;
+    --accent-foreground: #FFFFFF;
+    --ui-focus: #60A5FA;
+    --ui-surface-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 2px 6px rgba(0, 0, 0, 0.22);
+
+    --background: #151515;
+    --foreground: #F5F5F5;
+    --card: #1D1D1D;
+    --card-foreground: #F5F5F5;
+    --popover: #1D1D1D;
+    --popover-foreground: #F5F5F5;
+    --primary: #F5F5F5;
+    --primary-foreground: #151515;
+    --secondary: #242424;
+    --secondary-foreground: #F5F5F5;
+    --muted: #242424;
+    --muted-foreground: #999999;
+    --shadcn-accent: #242424;
+    --shadcn-accent-foreground: #F5F5F5;
+    --destructive: #EF4444;
+    --destructive-foreground: #FFFFFF;
+    --border: #303030;
+    --input: #303030;
+    --ring: #60A5FA;
+  }
+
+  /* ==========================================================================
+     MODE 2 (KEY 'T'): SHADCN UI (ui.shadcn.com — Zinc New York Aesthetic)
+     Crisp Zinc palette, Inter sans typography, 0.5rem geometry, subtle shadow-sm
+     ========================================================================== */
+  html[data-ui="shadcn"] {
+    --bg-canvas: #FFFFFF;
+    --bg-surface: #FFFFFF;
+    --bg-subtle: #F4F4F5;
+    --text-primary: #09090B;
+    --text-secondary: #71717A;
+    --border-hairline: #E4E4E7;
+    --accent: #18181B;
+    --accent-hover: #27272A;
+    --accent-foreground: #FAFAFA;
+    --ui-focus: #A1A1AA;
+    --ui-radius: 0.5rem;
+    --ui-card-radius: 0.625rem;
+    --ui-surface-shadow: 0 1px 2px 0 rgba(9, 9, 11, 0.05);
+    --font-display: 'Inter', system-ui, sans-serif;
+    --font-sans: 'Inter', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+    --radius: 0.5rem;
+    --background: #FFFFFF;
+    --foreground: #09090B;
+    --card: #FFFFFF;
+    --card-foreground: #09090B;
+    --popover: #FFFFFF;
+    --popover-foreground: #09090B;
+    --primary: #18181B;
+    --primary-foreground: #FAFAFA;
+    --secondary: #F4F4F5;
+    --secondary-foreground: #18181B;
+    --muted: #F4F4F5;
+    --muted-foreground: #71717A;
+    --shadcn-accent: #F4F4F5;
+    --shadcn-accent-foreground: #18181B;
+    --destructive: #EF4444;
+    --destructive-foreground: #FAFAFA;
+    --border: #E4E4E7;
+    --input: #E4E4E7;
+    --ring: #A1A1AA;
+  }
+
+  html.dark[data-ui="shadcn"] {
+    --bg-canvas: #09090B;
+    --bg-surface: #09090B;
+    --bg-subtle: #18181B;
+    --text-primary: #FAFAFA;
+    --text-secondary: #A1A1AA;
+    --border-hairline: #27272A;
+    --accent: #FAFAFA;
+    --accent-hover: #E4E4E7;
+    --accent-foreground: #18181B;
+    --ui-focus: #52525B;
+    --ui-surface-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.45);
+
+    --background: #09090B;
+    --foreground: #FAFAFA;
+    --card: #09090B;
+    --card-foreground: #FAFAFA;
+    --popover: #09090B;
+    --popover-foreground: #FAFAFA;
+    --primary: #FAFAFA;
+    --primary-foreground: #18181B;
+    --secondary: #27272A;
+    --secondary-foreground: #FAFAFA;
+    --muted: #27272A;
+    --muted-foreground: #A1A1AA;
+    --shadcn-accent: #27272A;
+    --shadcn-accent-foreground: #FAFAFA;
+    --destructive: #7F1D1D;
+    --destructive-foreground: #FAFAFA;
+    --border: #27272A;
+    --input: #27272A;
+    --ring: #D4D4D8;
+  }
+
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 420ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  body {
+    position: relative;
+    margin: 0;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    min-height: 100dvh;
+    transition: background-color 420ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .root {
+    isolation: isolate;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ui-focus);
+    outline-offset: 2px;
+  }
+}
+
+/* Smooth transition sweep when switching Base UI <-> shadcn/ui */
+html[data-ui-transitioning="true"] *,
+html[data-ui-transitioning="true"] *::before,
+html[data-ui-transitioning="true"] *::after {
+  transition-property: background-color, border-color, color, box-shadow, border-radius, fill, stroke !important;
+  transition-duration: 420ms !important;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+/* Native View Transition smooth morph for T-key UI Kit toggle */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 420ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-old(root) {
+  animation-name: uiKitFadeOut;
+}
+
+::view-transition-new(root) {
+  animation-name: uiKitFadeIn;
+}
+
+@keyframes uiKitFadeOut {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.994);
+  }
+}
+
+@keyframes uiKitFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(1.006);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Minimal dialog & tooltip animations matching shadcn's animate-in / animate-out */
+@keyframes enterFadeZoom {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes exitFadeZoom {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+.animate-in {
+  animation: enterFadeZoom 160ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-out {
+  animation: exitFadeZoom 130ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Wordle tile & row animations */
+@keyframes wordleTilePop {
+  0% {
+    transform: scale(0.9);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes wordleRowShake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  18%, 54% {
+    transform: translateX(-6px);
+  }
+  36%, 72% {
+    transform: translateX(6px);
+  }
+  88% {
+    transform: translateX(-3px);
+  }
+}
+
+@keyframes wordleTileReveal {
+  0% {
+    transform: rotateX(0deg) scale(1);
+  }
+  45% {
+    transform: rotateX(88deg) scale(0.98);
+  }
+  100% {
+    transform: rotateX(0deg) scale(1);
+  }
+}
+
+.wordle-tile-pop {
+  animation: wordleTilePop 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wordle-row-shake {
+  animation: wordleRowShake 380ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+.wordle-tile-reveal {
+  animation: wordleTileReveal 480ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+/* Base UI subtle tactile surface helper */
+.base-ui-surface {
+  border-radius: var(--ui-card-radius);
+  box-shadow: var(--ui-surface-shadow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+html[data-reduced-motion="true"] *,
+html[data-reduced-motion="true"] *::before,
+html[data-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+@keyframes eqPulse {
+  0%, 100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar {
+  transform-origin: center bottom;
+  animation: eqPulse 0.9s ease-in-out infinite;
+}
+
+/* Official Sign in with Google button styling */
+.gsi-material-button {
+  -moz-user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+  background-color: #ffffff;
+  background-image: none;
+  border: 1px solid #747775;
+  border-radius: 6px;
+  box-sizing: border-box;
+  color: #1f1f1f;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  height: 40px;
+  letter-spacing: 0.15px;
+  outline: none;
+  overflow: hidden;
+  padding: 0 14px;
+  position: relative;
+  text-align: center;
+  transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
+  vertical-align: middle;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gsi-material-button:hover:not(:disabled) {
+  box-shadow: 0 1px 2px 0 rgba(60, 64, 67, 0.28), 0 1px 3px 1px rgba(60, 64, 67, 0.14);
+  background-color: #f8f9fa;
+}
+
+.gsi-material-button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.gsi-material-button-content-wrapper {
+  align-items: center;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  height: 100%;
+  justify-content: center;
+  position: relative;
+  width: 100%;
+}
+
+.gsi-material-button-icon {
+  height: 18px;
+  margin-right: 10px;
+  min-width: 18px;
+  width: 18px;
+}
+
+.dark .gsi-material-button {
+  background-color: #131314;
+  border-color: #8e918f;
+  color: #e3e3e3;
+}
+
+.dark .gsi-material-button:hover:not(:disabled) {
+  background-color: #1e1f21;
+}
